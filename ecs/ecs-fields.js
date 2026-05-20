@@ -3,7 +3,7 @@ function initDataTable() {
 
     $("#ecs-fields").DataTable({
         "ajax": {
-            "url": "./ecs-fields.json?v=9.3",
+            "url": "./ecs-fields.json?v=9.4",
             "dataSrc": ""
         },
         "paging": true,
