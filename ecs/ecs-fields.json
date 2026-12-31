@@ -3262,7 +3262,7 @@
   "fieldName" : "event.original",
   "fieldSet" : "<abbr title='Fields breaking down the event details.'>Event</abbr>",
   "fieldLevel" : "core",
-  "fieldDescription" : "Raw text message of entire event. Used to demonstrate log integrity or where the full log message (before splitting it up in multiple parts) may be required, e.g. for reindex.\n<br>\n<br>\nThis field is not indexed and doc_values are disabled. It cannot be searched, but it can be retrieved from <code>_source</code>. If users wish to override this and index this field, please see <code>Field data types</code> in the <code>Elasticsearch Reference</code>.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nexample: <code>Sep 19 08:26:10 host CEF:0&amp;#124;Security&amp;#124; threatmanager&amp;#124;1.0&amp;#124;100&amp;#124; worm successfully stopped&amp;#124;10&amp;#124;src=10.0.0.1 dst=2.1.2.2spt=1232</code>"
+  "fieldDescription" : "Raw text message of entire event. Used to demonstrate log integrity or where the full log message (before splitting it up in multiple parts) might be required, for example for reindex.\n<br>\n<br>\nThis field is not indexed and doc_values are disabled. It cannot be searched, but it can be retrieved from <code>_source</code>. If users wish to override this and index this field, please see <code>Field data types</code> in the <code>Elasticsearch Reference</code>.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nexample: <code>Sep 19 08:26:10 host CEF:0&amp;#124;Security&amp;#124; threatmanager&amp;#124;1.0&amp;#124;100&amp;#124; worm successfully stopped&amp;#124;10&amp;#124;src=10.0.0.1 dst=2.1.2.2spt=1232</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/log/#log-record-original\" target=\"_blank\" rel=\"noopener noreferrer\">log.record.original</a>"
 }, {
   "fieldName" : "event.outcome",
   "fieldSet" : "<abbr title='Fields breaking down the event details.'>Event</abbr>",
@@ -4032,7 +4032,7 @@
   "fieldName" : "file.x509.serial_number",
   "fieldSet" : "<abbr title='Fields describing files.'>File</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 and formatted without colons and uppercase characters.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nexample: <code>55FBB9C7DEBF09809D12CCAA</code>"
+  "fieldDescription" : "Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 as uppercase characters, without colons.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nexample: <code>55FBB9C7DEBF09809D12CCAA</code>"
 }, {
   "fieldName" : "file.x509.signature_algorithm",
   "fieldSet" : "<abbr title='Fields describing files.'>File</abbr>",
@@ -4093,6 +4093,11 @@
   "fieldSet" : "<abbr title='Fields on Generative Artificial Intelligence (GenAI) Models requests and responses'>Gen AI</abbr>",
   "fieldLevel" : "extended",
   "fieldDescription" : "<em>This field is beta and subject to change.</em> Human-readable name of the GenAI agent provided by the application.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nexample: <code>Math Tutor; Fiction Writer</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/match-93c93e?style=flat\" alt=\"match\" title=\"match\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/gen-ai/#gen-ai-agent-name\" target=\"_blank\" rel=\"noopener noreferrer\">gen_ai.agent.name</a>"
+}, {
+  "fieldName" : "gen_ai.conversation.id",
+  "fieldSet" : "<abbr title='Fields on Generative Artificial Intelligence (GenAI) Models requests and responses'>Gen AI</abbr>",
+  "fieldLevel" : "extended",
+  "fieldDescription" : "<em>This field is beta and subject to change.</em> The unique identifier for a conversation (session, thread), used to store and correlate messages within this conversation.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nexample: <code>conv_5j66UpCpwteGg4YSxUnt7lPY</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/match-93c93e?style=flat\" alt=\"match\" title=\"match\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/gen-ai/#gen-ai-conversation-id\" target=\"_blank\" rel=\"noopener noreferrer\">gen_ai.conversation.id</a>"
 }, {
   "fieldName" : "gen_ai.input.messages",
   "fieldSet" : "<abbr title='Fields on Generative Artificial Intelligence (GenAI) Models requests and responses'>Gen AI</abbr>",
@@ -4197,7 +4202,7 @@
   "fieldName" : "gen_ai.token.type",
   "fieldSet" : "<abbr title='Fields on Generative Artificial Intelligence (GenAI) Models requests and responses'>Gen AI</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "<em>This field is beta and subject to change.</em> The type of token being counted.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nexample: <code>input; output</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/match-93c93e?style=flat\" alt=\"match\" title=\"match\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/gen-ai/#gen-ai-token-type\" target=\"_blank\" rel=\"noopener noreferrer\">gen_ai.token.type</a>"
+  "fieldDescription" : "<em>This field is beta and subject to change.</em> The type of token being counted.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nexample: <code>input; output</code>"
 }, {
   "fieldName" : "gen_ai.tool.call.arguments",
   "fieldSet" : "<abbr title='Fields on Generative Artificial Intelligence (GenAI) Models requests and responses'>Gen AI</abbr>",
@@ -4224,10 +4229,35 @@
   "fieldLevel" : "extended",
   "fieldDescription" : "<em>This field is beta and subject to change.</em> Name of the tool utilized by the agent.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nexample: <code>Flights</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/match-93c93e?style=flat\" alt=\"match\" title=\"match\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/gen-ai/#gen-ai-tool-name\" target=\"_blank\" rel=\"noopener noreferrer\">gen_ai.tool.name</a>"
 }, {
+  "fieldName" : "gen_ai.tool.source.address",
+  "fieldSet" : "<abbr title='Fields on Generative Artificial Intelligence (GenAI) Models requests and responses'>Gen AI</abbr>",
+  "fieldLevel" : "extended",
+  "fieldDescription" : "<em>This field is beta and subject to change.</em> The address of the source the tool came from, when the source is addressable, such as the URL of an MCP server.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nexample: <code>https://api.githubcopilot.com/mcp/; https://mcp.snag.ac/mcp</code>"
+}, {
+  "fieldName" : "gen_ai.tool.source.name",
+  "fieldSet" : "<abbr title='Fields on Generative Artificial Intelligence (GenAI) Models requests and responses'>Gen AI</abbr>",
+  "fieldLevel" : "extended",
+  "fieldDescription" : "<em>This field is beta and subject to change.</em> The name of the source the tool came from, such as an MCP server name, a gateway target or a registry id. Identifies where a tool was offered from, as opposed to <code>gen_ai.tool.name</code>, which identifies the tool itself. Not set for <code>inline</code> tools, which have no external source.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nexample: <code>github; LambdaUsingSDK; ac.snag/snag</code>"
+}, {
+  "fieldName" : "gen_ai.tool.source.type",
+  "fieldSet" : "<abbr title='Fields on Generative Artificial Intelligence (GenAI) Models requests and responses'>Gen AI</abbr>",
+  "fieldLevel" : "extended",
+  "fieldDescription" : "<em>This field is beta and subject to change.</em> The type of the source the tool came from. This describes where the tool was offered from, not how it executes (see <code>gen_ai.tool.type</code>). <code>mcp_server</code>: an MCP server. <code>gateway_target</code>: a target behind a tool gateway. <code>registry</code>: an entry in a tool registry. <code>inline</code>: the tool definition was sent in the request itself (for example a function tool declared in the request's tool list), so no external source offered it. <code>gen_ai.tool.source.type</code> and <code>gen_ai.tool.type</code> vary independently: for example, <code>fetch_order_details</code> is a <code>function</code> tool (<code>gen_ai.tool.type</code>) offered by a <code>gateway_target</code> (<code>gen_ai.tool.source.type</code>), and <code>Slack</code> is an <code>extension</code> tool offered by an <code>mcp_server</code>.\n<br>\n<br>\nExpected values for this field:\n<br>\n<br>\n* <code>mcp_server</code>\n<br>\n* <code>gateway_target</code>\n<br>\n* <code>registry</code>\n<br>\n* <code>inline</code>\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nexample: <code>mcp_server</code>"
+}, {
   "fieldName" : "gen_ai.tool.type",
   "fieldSet" : "<abbr title='Fields on Generative Artificial Intelligence (GenAI) Models requests and responses'>Gen AI</abbr>",
   "fieldLevel" : "extended",
   "fieldDescription" : "<em>This field is beta and subject to change.</em> Type of the tool utilized by the agent\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nexample: <code>function; extension; datastore</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/match-93c93e?style=flat\" alt=\"match\" title=\"match\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/gen-ai/#gen-ai-tool-type\" target=\"_blank\" rel=\"noopener noreferrer\">gen_ai.tool.type</a>"
+}, {
+  "fieldName" : "gen_ai.usage.cache_read.input_tokens",
+  "fieldSet" : "<abbr title='Fields on Generative Artificial Intelligence (GenAI) Models requests and responses'>Gen AI</abbr>",
+  "fieldLevel" : "extended",
+  "fieldDescription" : "<em>This field is beta and subject to change.</em> The number of input tokens served from a provider-managed cache. This value SHOULD be included in <code>gen_ai.usage.input_tokens</code>.\n<br>\n<br>\ntype: long\n<br>\n<br>\nexample: <code>1024</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/match-93c93e?style=flat\" alt=\"match\" title=\"match\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/gen-ai/#gen-ai-usage-cache-read-input-tokens\" target=\"_blank\" rel=\"noopener noreferrer\">gen_ai.usage.cache_read.input_tokens</a>"
+}, {
+  "fieldName" : "gen_ai.usage.cache_write.input_tokens",
+  "fieldSet" : "<abbr title='Fields on Generative Artificial Intelligence (GenAI) Models requests and responses'>Gen AI</abbr>",
+  "fieldLevel" : "extended",
+  "fieldDescription" : "<em>This field is beta and subject to change.</em> The number of input tokens written to a provider-managed cache. This value SHOULD be included in <code>gen_ai.usage.input_tokens</code>.\n<br>\n<br>\ntype: long\n<br>\n<br>\nexample: <code>2048</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/match-93c93e?style=flat\" alt=\"match\" title=\"match\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/gen-ai/#gen-ai-usage-cache-write-input-tokens\" target=\"_blank\" rel=\"noopener noreferrer\">gen_ai.usage.cache_write.input_tokens</a>"
 }, {
   "fieldName" : "gen_ai.usage.input_tokens",
   "fieldSet" : "<abbr title='Fields on Generative Artificial Intelligence (GenAI) Models requests and responses'>Gen AI</abbr>",
@@ -6232,7 +6262,7 @@
   "fieldName" : "process.end",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The time the process ended.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>"
+  "fieldDescription" : "The time the process ended.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-exit-time\" target=\"_blank\" rel=\"noopener noreferrer\">process.exit.time</a>"
 }, {
   "fieldName" : "process.entity_id",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -6252,7 +6282,7 @@
   "fieldName" : "process.exit_code",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The exit code of the process, if this is a termination event.\n<br>\n<br>\nThe field should be absent if there is no exit code for the event (e.g. process start).\n<br>\n<br>\ntype: long\n<br>\n<br>\nexample: <code>137</code>"
+  "fieldDescription" : "The exit code of the process, if this is a termination event.\n<br>\n<br>\nThe field should be absent if there is no exit code for the event (e.g. process start).\n<br>\n<br>\ntype: long\n<br>\n<br>\nexample: <code>137</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-exit-code\" target=\"_blank\" rel=\"noopener noreferrer\">process.exit.code</a>"
 }, {
   "fieldName" : "process.interactive",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -6307,7 +6337,7 @@
   "fieldName" : "process.name",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "Process name.\n<br>\n<br>\nSometimes called program name or similar.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nMulti-fields:\n<br>\n<br>\n* process.name.text (type: match_only_text)\n<br>\n<br>\nexample: <code>ssh</code>"
+  "fieldDescription" : "Process name.\n<br>\n<br>\nSometimes called program name or similar.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nMulti-fields:\n<br>\n<br>\n* process.name.text (type: match_only_text)\n<br>\n<br>\nexample: <code>ssh</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/related-efc20d?style=flat\" alt=\"related\" title=\"related\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-executable-name\" target=\"_blank\" rel=\"noopener noreferrer\">process.executable.name</a>"
 }, {
   "fieldName" : "process.pid",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -6317,7 +6347,7 @@
   "fieldName" : "process.start",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The time the process started.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>"
+  "fieldDescription" : "The time the process started.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-creation-time\" target=\"_blank\" rel=\"noopener noreferrer\">process.creation.time</a>"
 }, {
   "fieldName" : "process.thread.capabilities.effective",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -7207,7 +7237,7 @@
   "fieldName" : "process.entry_leader.end",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The time the process ended.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>"
+  "fieldDescription" : "The time the process ended.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-exit-time\" target=\"_blank\" rel=\"noopener noreferrer\">process.exit.time</a>"
 }, {
   "fieldName" : "process.entry_leader.entity_id",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -7227,7 +7257,7 @@
   "fieldName" : "process.entry_leader.exit_code",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The exit code of the process, if this is a termination event.\n<br>\n<br>\nThe field should be absent if there is no exit code for the event (e.g. process start).\n<br>\n<br>\ntype: long\n<br>\n<br>\nexample: <code>137</code>"
+  "fieldDescription" : "The exit code of the process, if this is a termination event.\n<br>\n<br>\nThe field should be absent if there is no exit code for the event (e.g. process start).\n<br>\n<br>\ntype: long\n<br>\n<br>\nexample: <code>137</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-exit-code\" target=\"_blank\" rel=\"noopener noreferrer\">process.exit.code</a>"
 }, {
   "fieldName" : "process.entry_leader.interactive",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -7282,7 +7312,7 @@
   "fieldName" : "process.entry_leader.name",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "Process name.\n<br>\n<br>\nSometimes called program name or similar.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nMulti-fields:\n<br>\n<br>\n* process.name.text (type: match_only_text)\n<br>\n<br>\nexample: <code>ssh</code>"
+  "fieldDescription" : "Process name.\n<br>\n<br>\nSometimes called program name or similar.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nMulti-fields:\n<br>\n<br>\n* process.name.text (type: match_only_text)\n<br>\n<br>\nexample: <code>ssh</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/related-efc20d?style=flat\" alt=\"related\" title=\"related\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-executable-name\" target=\"_blank\" rel=\"noopener noreferrer\">process.executable.name</a>"
 }, {
   "fieldName" : "process.entry_leader.pid",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -7292,7 +7322,7 @@
   "fieldName" : "process.entry_leader.start",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The time the process started.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>"
+  "fieldDescription" : "The time the process started.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-creation-time\" target=\"_blank\" rel=\"noopener noreferrer\">process.creation.time</a>"
 }, {
   "fieldName" : "process.entry_leader.thread.capabilities.effective",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -7377,7 +7407,7 @@
   "fieldName" : "process.entry_leader.parent.end",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The time the process ended.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>"
+  "fieldDescription" : "The time the process ended.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-exit-time\" target=\"_blank\" rel=\"noopener noreferrer\">process.exit.time</a>"
 }, {
   "fieldName" : "process.entry_leader.parent.entity_id",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -7397,7 +7427,7 @@
   "fieldName" : "process.entry_leader.parent.exit_code",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The exit code of the process, if this is a termination event.\n<br>\n<br>\nThe field should be absent if there is no exit code for the event (e.g. process start).\n<br>\n<br>\ntype: long\n<br>\n<br>\nexample: <code>137</code>"
+  "fieldDescription" : "The exit code of the process, if this is a termination event.\n<br>\n<br>\nThe field should be absent if there is no exit code for the event (e.g. process start).\n<br>\n<br>\ntype: long\n<br>\n<br>\nexample: <code>137</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-exit-code\" target=\"_blank\" rel=\"noopener noreferrer\">process.exit.code</a>"
 }, {
   "fieldName" : "process.entry_leader.parent.interactive",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -7452,7 +7482,7 @@
   "fieldName" : "process.entry_leader.parent.name",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "Process name.\n<br>\n<br>\nSometimes called program name or similar.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nMulti-fields:\n<br>\n<br>\n* process.name.text (type: match_only_text)\n<br>\n<br>\nexample: <code>ssh</code>"
+  "fieldDescription" : "Process name.\n<br>\n<br>\nSometimes called program name or similar.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nMulti-fields:\n<br>\n<br>\n* process.name.text (type: match_only_text)\n<br>\n<br>\nexample: <code>ssh</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/related-efc20d?style=flat\" alt=\"related\" title=\"related\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-executable-name\" target=\"_blank\" rel=\"noopener noreferrer\">process.executable.name</a>"
 }, {
   "fieldName" : "process.entry_leader.parent.pid",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -7462,7 +7492,7 @@
   "fieldName" : "process.entry_leader.parent.start",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The time the process started.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>"
+  "fieldDescription" : "The time the process started.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-creation-time\" target=\"_blank\" rel=\"noopener noreferrer\">process.creation.time</a>"
 }, {
   "fieldName" : "process.entry_leader.parent.thread.capabilities.effective",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -7547,7 +7577,7 @@
   "fieldName" : "process.entry_leader.parent.session_leader.end",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The time the process ended.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>"
+  "fieldDescription" : "The time the process ended.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-exit-time\" target=\"_blank\" rel=\"noopener noreferrer\">process.exit.time</a>"
 }, {
   "fieldName" : "process.entry_leader.parent.session_leader.entity_id",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -7567,7 +7597,7 @@
   "fieldName" : "process.entry_leader.parent.session_leader.exit_code",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The exit code of the process, if this is a termination event.\n<br>\n<br>\nThe field should be absent if there is no exit code for the event (e.g. process start).\n<br>\n<br>\ntype: long\n<br>\n<br>\nexample: <code>137</code>"
+  "fieldDescription" : "The exit code of the process, if this is a termination event.\n<br>\n<br>\nThe field should be absent if there is no exit code for the event (e.g. process start).\n<br>\n<br>\ntype: long\n<br>\n<br>\nexample: <code>137</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-exit-code\" target=\"_blank\" rel=\"noopener noreferrer\">process.exit.code</a>"
 }, {
   "fieldName" : "process.entry_leader.parent.session_leader.interactive",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -7622,7 +7652,7 @@
   "fieldName" : "process.entry_leader.parent.session_leader.name",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "Process name.\n<br>\n<br>\nSometimes called program name or similar.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nMulti-fields:\n<br>\n<br>\n* process.name.text (type: match_only_text)\n<br>\n<br>\nexample: <code>ssh</code>"
+  "fieldDescription" : "Process name.\n<br>\n<br>\nSometimes called program name or similar.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nMulti-fields:\n<br>\n<br>\n* process.name.text (type: match_only_text)\n<br>\n<br>\nexample: <code>ssh</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/related-efc20d?style=flat\" alt=\"related\" title=\"related\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-executable-name\" target=\"_blank\" rel=\"noopener noreferrer\">process.executable.name</a>"
 }, {
   "fieldName" : "process.entry_leader.parent.session_leader.pid",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -7632,7 +7662,7 @@
   "fieldName" : "process.entry_leader.parent.session_leader.start",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The time the process started.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>"
+  "fieldDescription" : "The time the process started.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-creation-time\" target=\"_blank\" rel=\"noopener noreferrer\">process.creation.time</a>"
 }, {
   "fieldName" : "process.entry_leader.parent.session_leader.thread.capabilities.effective",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -8402,7 +8432,7 @@
   "fieldName" : "process.group_leader.end",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The time the process ended.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>"
+  "fieldDescription" : "The time the process ended.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-exit-time\" target=\"_blank\" rel=\"noopener noreferrer\">process.exit.time</a>"
 }, {
   "fieldName" : "process.group_leader.entity_id",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -8422,7 +8452,7 @@
   "fieldName" : "process.group_leader.exit_code",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The exit code of the process, if this is a termination event.\n<br>\n<br>\nThe field should be absent if there is no exit code for the event (e.g. process start).\n<br>\n<br>\ntype: long\n<br>\n<br>\nexample: <code>137</code>"
+  "fieldDescription" : "The exit code of the process, if this is a termination event.\n<br>\n<br>\nThe field should be absent if there is no exit code for the event (e.g. process start).\n<br>\n<br>\ntype: long\n<br>\n<br>\nexample: <code>137</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-exit-code\" target=\"_blank\" rel=\"noopener noreferrer\">process.exit.code</a>"
 }, {
   "fieldName" : "process.group_leader.interactive",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -8477,7 +8507,7 @@
   "fieldName" : "process.group_leader.name",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "Process name.\n<br>\n<br>\nSometimes called program name or similar.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nMulti-fields:\n<br>\n<br>\n* process.name.text (type: match_only_text)\n<br>\n<br>\nexample: <code>ssh</code>"
+  "fieldDescription" : "Process name.\n<br>\n<br>\nSometimes called program name or similar.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nMulti-fields:\n<br>\n<br>\n* process.name.text (type: match_only_text)\n<br>\n<br>\nexample: <code>ssh</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/related-efc20d?style=flat\" alt=\"related\" title=\"related\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-executable-name\" target=\"_blank\" rel=\"noopener noreferrer\">process.executable.name</a>"
 }, {
   "fieldName" : "process.group_leader.pid",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -8487,7 +8517,7 @@
   "fieldName" : "process.group_leader.start",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The time the process started.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>"
+  "fieldDescription" : "The time the process started.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-creation-time\" target=\"_blank\" rel=\"noopener noreferrer\">process.creation.time</a>"
 }, {
   "fieldName" : "process.group_leader.thread.capabilities.effective",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -8692,7 +8722,7 @@
   "fieldName" : "process.parent.end",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The time the process ended.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>"
+  "fieldDescription" : "The time the process ended.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-exit-time\" target=\"_blank\" rel=\"noopener noreferrer\">process.exit.time</a>"
 }, {
   "fieldName" : "process.parent.entity_id",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -8712,7 +8742,7 @@
   "fieldName" : "process.parent.exit_code",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The exit code of the process, if this is a termination event.\n<br>\n<br>\nThe field should be absent if there is no exit code for the event (e.g. process start).\n<br>\n<br>\ntype: long\n<br>\n<br>\nexample: <code>137</code>"
+  "fieldDescription" : "The exit code of the process, if this is a termination event.\n<br>\n<br>\nThe field should be absent if there is no exit code for the event (e.g. process start).\n<br>\n<br>\ntype: long\n<br>\n<br>\nexample: <code>137</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-exit-code\" target=\"_blank\" rel=\"noopener noreferrer\">process.exit.code</a>"
 }, {
   "fieldName" : "process.parent.interactive",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -8767,7 +8797,7 @@
   "fieldName" : "process.parent.name",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "Process name.\n<br>\n<br>\nSometimes called program name or similar.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nMulti-fields:\n<br>\n<br>\n* process.name.text (type: match_only_text)\n<br>\n<br>\nexample: <code>ssh</code>"
+  "fieldDescription" : "Process name.\n<br>\n<br>\nSometimes called program name or similar.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nMulti-fields:\n<br>\n<br>\n* process.name.text (type: match_only_text)\n<br>\n<br>\nexample: <code>ssh</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/related-efc20d?style=flat\" alt=\"related\" title=\"related\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-executable-name\" target=\"_blank\" rel=\"noopener noreferrer\">process.executable.name</a>"
 }, {
   "fieldName" : "process.parent.pid",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -8777,7 +8807,7 @@
   "fieldName" : "process.parent.start",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The time the process started.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>"
+  "fieldDescription" : "The time the process started.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-creation-time\" target=\"_blank\" rel=\"noopener noreferrer\">process.creation.time</a>"
 }, {
   "fieldName" : "process.parent.thread.capabilities.effective",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -8862,7 +8892,7 @@
   "fieldName" : "process.parent.group_leader.end",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The time the process ended.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>"
+  "fieldDescription" : "The time the process ended.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-exit-time\" target=\"_blank\" rel=\"noopener noreferrer\">process.exit.time</a>"
 }, {
   "fieldName" : "process.parent.group_leader.entity_id",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -8882,7 +8912,7 @@
   "fieldName" : "process.parent.group_leader.exit_code",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The exit code of the process, if this is a termination event.\n<br>\n<br>\nThe field should be absent if there is no exit code for the event (e.g. process start).\n<br>\n<br>\ntype: long\n<br>\n<br>\nexample: <code>137</code>"
+  "fieldDescription" : "The exit code of the process, if this is a termination event.\n<br>\n<br>\nThe field should be absent if there is no exit code for the event (e.g. process start).\n<br>\n<br>\ntype: long\n<br>\n<br>\nexample: <code>137</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-exit-code\" target=\"_blank\" rel=\"noopener noreferrer\">process.exit.code</a>"
 }, {
   "fieldName" : "process.parent.group_leader.interactive",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -8937,7 +8967,7 @@
   "fieldName" : "process.parent.group_leader.name",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "Process name.\n<br>\n<br>\nSometimes called program name or similar.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nMulti-fields:\n<br>\n<br>\n* process.name.text (type: match_only_text)\n<br>\n<br>\nexample: <code>ssh</code>"
+  "fieldDescription" : "Process name.\n<br>\n<br>\nSometimes called program name or similar.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nMulti-fields:\n<br>\n<br>\n* process.name.text (type: match_only_text)\n<br>\n<br>\nexample: <code>ssh</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/related-efc20d?style=flat\" alt=\"related\" title=\"related\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-executable-name\" target=\"_blank\" rel=\"noopener noreferrer\">process.executable.name</a>"
 }, {
   "fieldName" : "process.parent.group_leader.pid",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -8947,7 +8977,7 @@
   "fieldName" : "process.parent.group_leader.start",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The time the process started.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>"
+  "fieldDescription" : "The time the process started.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-creation-time\" target=\"_blank\" rel=\"noopener noreferrer\">process.creation.time</a>"
 }, {
   "fieldName" : "process.parent.group_leader.thread.capabilities.effective",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -9147,7 +9177,7 @@
   "fieldName" : "process.previous.end",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The time the process ended.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>"
+  "fieldDescription" : "The time the process ended.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-exit-time\" target=\"_blank\" rel=\"noopener noreferrer\">process.exit.time</a>"
 }, {
   "fieldName" : "process.previous.entity_id",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -9167,7 +9197,7 @@
   "fieldName" : "process.previous.exit_code",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The exit code of the process, if this is a termination event.\n<br>\n<br>\nThe field should be absent if there is no exit code for the event (e.g. process start).\n<br>\n<br>\ntype: long\n<br>\n<br>\nexample: <code>137</code>"
+  "fieldDescription" : "The exit code of the process, if this is a termination event.\n<br>\n<br>\nThe field should be absent if there is no exit code for the event (e.g. process start).\n<br>\n<br>\ntype: long\n<br>\n<br>\nexample: <code>137</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-exit-code\" target=\"_blank\" rel=\"noopener noreferrer\">process.exit.code</a>"
 }, {
   "fieldName" : "process.previous.interactive",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -9222,7 +9252,7 @@
   "fieldName" : "process.previous.name",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "Process name.\n<br>\n<br>\nSometimes called program name or similar.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nMulti-fields:\n<br>\n<br>\n* process.name.text (type: match_only_text)\n<br>\n<br>\nexample: <code>ssh</code>"
+  "fieldDescription" : "Process name.\n<br>\n<br>\nSometimes called program name or similar.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nMulti-fields:\n<br>\n<br>\n* process.name.text (type: match_only_text)\n<br>\n<br>\nexample: <code>ssh</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/related-efc20d?style=flat\" alt=\"related\" title=\"related\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-executable-name\" target=\"_blank\" rel=\"noopener noreferrer\">process.executable.name</a>"
 }, {
   "fieldName" : "process.previous.pid",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -9232,7 +9262,7 @@
   "fieldName" : "process.previous.start",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The time the process started.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>"
+  "fieldDescription" : "The time the process started.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-creation-time\" target=\"_blank\" rel=\"noopener noreferrer\">process.creation.time</a>"
 }, {
   "fieldName" : "process.previous.thread.capabilities.effective",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -9877,7 +9907,7 @@
   "fieldName" : "process.responsible.end",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The time the process ended.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>"
+  "fieldDescription" : "The time the process ended.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-exit-time\" target=\"_blank\" rel=\"noopener noreferrer\">process.exit.time</a>"
 }, {
   "fieldName" : "process.responsible.entity_id",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -9897,7 +9927,7 @@
   "fieldName" : "process.responsible.exit_code",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The exit code of the process, if this is a termination event.\n<br>\n<br>\nThe field should be absent if there is no exit code for the event (e.g. process start).\n<br>\n<br>\ntype: long\n<br>\n<br>\nexample: <code>137</code>"
+  "fieldDescription" : "The exit code of the process, if this is a termination event.\n<br>\n<br>\nThe field should be absent if there is no exit code for the event (e.g. process start).\n<br>\n<br>\ntype: long\n<br>\n<br>\nexample: <code>137</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-exit-code\" target=\"_blank\" rel=\"noopener noreferrer\">process.exit.code</a>"
 }, {
   "fieldName" : "process.responsible.interactive",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -9952,7 +9982,7 @@
   "fieldName" : "process.responsible.name",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "Process name.\n<br>\n<br>\nSometimes called program name or similar.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nMulti-fields:\n<br>\n<br>\n* process.name.text (type: match_only_text)\n<br>\n<br>\nexample: <code>ssh</code>"
+  "fieldDescription" : "Process name.\n<br>\n<br>\nSometimes called program name or similar.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nMulti-fields:\n<br>\n<br>\n* process.name.text (type: match_only_text)\n<br>\n<br>\nexample: <code>ssh</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/related-efc20d?style=flat\" alt=\"related\" title=\"related\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-executable-name\" target=\"_blank\" rel=\"noopener noreferrer\">process.executable.name</a>"
 }, {
   "fieldName" : "process.responsible.pid",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -9962,7 +9992,7 @@
   "fieldName" : "process.responsible.start",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The time the process started.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>"
+  "fieldDescription" : "The time the process started.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-creation-time\" target=\"_blank\" rel=\"noopener noreferrer\">process.creation.time</a>"
 }, {
   "fieldName" : "process.responsible.thread.capabilities.effective",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -10607,7 +10637,7 @@
   "fieldName" : "process.session_leader.end",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The time the process ended.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>"
+  "fieldDescription" : "The time the process ended.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-exit-time\" target=\"_blank\" rel=\"noopener noreferrer\">process.exit.time</a>"
 }, {
   "fieldName" : "process.session_leader.entity_id",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -10627,7 +10657,7 @@
   "fieldName" : "process.session_leader.exit_code",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The exit code of the process, if this is a termination event.\n<br>\n<br>\nThe field should be absent if there is no exit code for the event (e.g. process start).\n<br>\n<br>\ntype: long\n<br>\n<br>\nexample: <code>137</code>"
+  "fieldDescription" : "The exit code of the process, if this is a termination event.\n<br>\n<br>\nThe field should be absent if there is no exit code for the event (e.g. process start).\n<br>\n<br>\ntype: long\n<br>\n<br>\nexample: <code>137</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-exit-code\" target=\"_blank\" rel=\"noopener noreferrer\">process.exit.code</a>"
 }, {
   "fieldName" : "process.session_leader.interactive",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -10682,7 +10712,7 @@
   "fieldName" : "process.session_leader.name",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "Process name.\n<br>\n<br>\nSometimes called program name or similar.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nMulti-fields:\n<br>\n<br>\n* process.name.text (type: match_only_text)\n<br>\n<br>\nexample: <code>ssh</code>"
+  "fieldDescription" : "Process name.\n<br>\n<br>\nSometimes called program name or similar.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nMulti-fields:\n<br>\n<br>\n* process.name.text (type: match_only_text)\n<br>\n<br>\nexample: <code>ssh</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/related-efc20d?style=flat\" alt=\"related\" title=\"related\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-executable-name\" target=\"_blank\" rel=\"noopener noreferrer\">process.executable.name</a>"
 }, {
   "fieldName" : "process.session_leader.pid",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -10692,7 +10722,7 @@
   "fieldName" : "process.session_leader.start",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The time the process started.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>"
+  "fieldDescription" : "The time the process started.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-creation-time\" target=\"_blank\" rel=\"noopener noreferrer\">process.creation.time</a>"
 }, {
   "fieldName" : "process.session_leader.thread.capabilities.effective",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -10777,7 +10807,7 @@
   "fieldName" : "process.session_leader.parent.end",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The time the process ended.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>"
+  "fieldDescription" : "The time the process ended.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-exit-time\" target=\"_blank\" rel=\"noopener noreferrer\">process.exit.time</a>"
 }, {
   "fieldName" : "process.session_leader.parent.entity_id",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -10797,7 +10827,7 @@
   "fieldName" : "process.session_leader.parent.exit_code",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The exit code of the process, if this is a termination event.\n<br>\n<br>\nThe field should be absent if there is no exit code for the event (e.g. process start).\n<br>\n<br>\ntype: long\n<br>\n<br>\nexample: <code>137</code>"
+  "fieldDescription" : "The exit code of the process, if this is a termination event.\n<br>\n<br>\nThe field should be absent if there is no exit code for the event (e.g. process start).\n<br>\n<br>\ntype: long\n<br>\n<br>\nexample: <code>137</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-exit-code\" target=\"_blank\" rel=\"noopener noreferrer\">process.exit.code</a>"
 }, {
   "fieldName" : "process.session_leader.parent.interactive",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -10852,7 +10882,7 @@
   "fieldName" : "process.session_leader.parent.name",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "Process name.\n<br>\n<br>\nSometimes called program name or similar.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nMulti-fields:\n<br>\n<br>\n* process.name.text (type: match_only_text)\n<br>\n<br>\nexample: <code>ssh</code>"
+  "fieldDescription" : "Process name.\n<br>\n<br>\nSometimes called program name or similar.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nMulti-fields:\n<br>\n<br>\n* process.name.text (type: match_only_text)\n<br>\n<br>\nexample: <code>ssh</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/related-efc20d?style=flat\" alt=\"related\" title=\"related\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-executable-name\" target=\"_blank\" rel=\"noopener noreferrer\">process.executable.name</a>"
 }, {
   "fieldName" : "process.session_leader.parent.pid",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -10862,7 +10892,7 @@
   "fieldName" : "process.session_leader.parent.start",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The time the process started.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>"
+  "fieldDescription" : "The time the process started.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-creation-time\" target=\"_blank\" rel=\"noopener noreferrer\">process.creation.time</a>"
 }, {
   "fieldName" : "process.session_leader.parent.thread.capabilities.effective",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -10947,7 +10977,7 @@
   "fieldName" : "process.session_leader.parent.session_leader.end",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The time the process ended.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>"
+  "fieldDescription" : "The time the process ended.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-exit-time\" target=\"_blank\" rel=\"noopener noreferrer\">process.exit.time</a>"
 }, {
   "fieldName" : "process.session_leader.parent.session_leader.entity_id",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -10967,7 +10997,7 @@
   "fieldName" : "process.session_leader.parent.session_leader.exit_code",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The exit code of the process, if this is a termination event.\n<br>\n<br>\nThe field should be absent if there is no exit code for the event (e.g. process start).\n<br>\n<br>\ntype: long\n<br>\n<br>\nexample: <code>137</code>"
+  "fieldDescription" : "The exit code of the process, if this is a termination event.\n<br>\n<br>\nThe field should be absent if there is no exit code for the event (e.g. process start).\n<br>\n<br>\ntype: long\n<br>\n<br>\nexample: <code>137</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-exit-code\" target=\"_blank\" rel=\"noopener noreferrer\">process.exit.code</a>"
 }, {
   "fieldName" : "process.session_leader.parent.session_leader.interactive",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -11022,7 +11052,7 @@
   "fieldName" : "process.session_leader.parent.session_leader.name",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "Process name.\n<br>\n<br>\nSometimes called program name or similar.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nMulti-fields:\n<br>\n<br>\n* process.name.text (type: match_only_text)\n<br>\n<br>\nexample: <code>ssh</code>"
+  "fieldDescription" : "Process name.\n<br>\n<br>\nSometimes called program name or similar.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nMulti-fields:\n<br>\n<br>\n* process.name.text (type: match_only_text)\n<br>\n<br>\nexample: <code>ssh</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/related-efc20d?style=flat\" alt=\"related\" title=\"related\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-executable-name\" target=\"_blank\" rel=\"noopener noreferrer\">process.executable.name</a>"
 }, {
   "fieldName" : "process.session_leader.parent.session_leader.pid",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -11032,7 +11062,7 @@
   "fieldName" : "process.session_leader.parent.session_leader.start",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "The time the process started.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>"
+  "fieldDescription" : "The time the process started.\n<br>\n<br>\ntype: date\n<br>\n<br>\nexample: <code>2016-05-23T08:05:34.853Z</code>\n<br>\n<br>\n<img src=\"https://img.shields.io/badge/OpenTelemetry-4a5ca6?style=flat&amp;logo=opentelemetry\" alt=\"OTel Badge\" title=\"OTel Badge\"> <a href=\"/docs/reference/ecs/ecs-opentelemetry#ecs-opentelemetry-relation\" preload=\"mousedown\"><img src=\"https://img.shields.io/badge/equivalent-1ba9f5?style=flat\" alt=\"equivalent\" title=\"equivalent\"></a> <a href=\"https://opentelemetry.io/docs/specs/semconv/attributes-registry/process/#process-creation-time\" target=\"_blank\" rel=\"noopener noreferrer\">process.creation.time</a>"
 }, {
   "fieldName" : "process.session_leader.parent.session_leader.thread.capabilities.effective",
   "fieldSet" : "<abbr title='These fields contain information about a process.'>Process</abbr>",
@@ -14667,7 +14697,7 @@
   "fieldName" : "threat.enrichments.indicator.file.x509.serial_number",
   "fieldSet" : "<abbr title='Fields to classify events and alerts according to a threat taxonomy.'>Threat</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 and formatted without colons and uppercase characters.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nexample: <code>55FBB9C7DEBF09809D12CCAA</code>"
+  "fieldDescription" : "Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 as uppercase characters, without colons.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nexample: <code>55FBB9C7DEBF09809D12CCAA</code>"
 }, {
   "fieldName" : "threat.enrichments.indicator.file.x509.signature_algorithm",
   "fieldSet" : "<abbr title='Fields to classify events and alerts according to a threat taxonomy.'>Threat</abbr>",
@@ -14947,7 +14977,7 @@
   "fieldName" : "threat.enrichments.indicator.x509.serial_number",
   "fieldSet" : "<abbr title='Fields to classify events and alerts according to a threat taxonomy.'>Threat</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 and formatted without colons and uppercase characters.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nexample: <code>55FBB9C7DEBF09809D12CCAA</code>"
+  "fieldDescription" : "Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 as uppercase characters, without colons.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nexample: <code>55FBB9C7DEBF09809D12CCAA</code>"
 }, {
   "fieldName" : "threat.enrichments.indicator.x509.signature_algorithm",
   "fieldSet" : "<abbr title='Fields to classify events and alerts according to a threat taxonomy.'>Threat</abbr>",
@@ -15677,7 +15707,7 @@
   "fieldName" : "threat.indicator.file.x509.serial_number",
   "fieldSet" : "<abbr title='Fields to classify events and alerts according to a threat taxonomy.'>Threat</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 and formatted without colons and uppercase characters.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nexample: <code>55FBB9C7DEBF09809D12CCAA</code>"
+  "fieldDescription" : "Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 as uppercase characters, without colons.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nexample: <code>55FBB9C7DEBF09809D12CCAA</code>"
 }, {
   "fieldName" : "threat.indicator.file.x509.signature_algorithm",
   "fieldSet" : "<abbr title='Fields to classify events and alerts according to a threat taxonomy.'>Threat</abbr>",
@@ -15957,7 +15987,7 @@
   "fieldName" : "threat.indicator.x509.serial_number",
   "fieldSet" : "<abbr title='Fields to classify events and alerts according to a threat taxonomy.'>Threat</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 and formatted without colons and uppercase characters.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nexample: <code>55FBB9C7DEBF09809D12CCAA</code>"
+  "fieldDescription" : "Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 as uppercase characters, without colons.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nexample: <code>55FBB9C7DEBF09809D12CCAA</code>"
 }, {
   "fieldName" : "threat.indicator.x509.signature_algorithm",
   "fieldSet" : "<abbr title='Fields to classify events and alerts according to a threat taxonomy.'>Threat</abbr>",
@@ -16222,7 +16252,7 @@
   "fieldName" : "tls.client.x509.serial_number",
   "fieldSet" : "<abbr title='Fields describing a TLS connection.'>TLS</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 and formatted without colons and uppercase characters.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nexample: <code>55FBB9C7DEBF09809D12CCAA</code>"
+  "fieldDescription" : "Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 as uppercase characters, without colons.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nexample: <code>55FBB9C7DEBF09809D12CCAA</code>"
 }, {
   "fieldName" : "tls.client.x509.signature_algorithm",
   "fieldSet" : "<abbr title='Fields describing a TLS connection.'>TLS</abbr>",
@@ -16342,7 +16372,7 @@
   "fieldName" : "tls.server.x509.serial_number",
   "fieldSet" : "<abbr title='Fields describing a TLS connection.'>TLS</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 and formatted without colons and uppercase characters.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nexample: <code>55FBB9C7DEBF09809D12CCAA</code>"
+  "fieldDescription" : "Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 as uppercase characters, without colons.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nexample: <code>55FBB9C7DEBF09809D12CCAA</code>"
 }, {
   "fieldName" : "tls.server.x509.signature_algorithm",
   "fieldSet" : "<abbr title='Fields describing a TLS connection.'>TLS</abbr>",
@@ -17307,7 +17337,7 @@
   "fieldName" : "x509.serial_number",
   "fieldSet" : "<abbr title='These fields contain x509 certificate metadata.'>x509 Certificate</abbr>",
   "fieldLevel" : "extended",
-  "fieldDescription" : "Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 and formatted without colons and uppercase characters.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nexample: <code>55FBB9C7DEBF09809D12CCAA</code>"
+  "fieldDescription" : "Unique serial number issued by the certificate authority. For consistency, this must be encoded in base 16 as uppercase characters, without colons.\n<br>\n<br>\ntype: keyword\n<br>\n<br>\nexample: <code>55FBB9C7DEBF09809D12CCAA</code>"
 }, {
   "fieldName" : "x509.signature_algorithm",
   "fieldSet" : "<abbr title='These fields contain x509 certificate metadata.'>x509 Certificate</abbr>",
